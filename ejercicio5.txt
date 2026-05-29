@@ -1,0 +1,222 @@
+using System;
+
+namespace ConsoleApp1
+{
+    internal class Bateria
+    {
+        private int _porcentajeCarga;
+        private int _saludBateria;
+        private bool _conectadoCargador;
+        private bool _modoAhorroEnergia;
+        private int _cargaAcumulada;
+
+        public string ESTADO_TEXTO
+        {
+            get
+            {
+                if (_conectadoCargador == true)
+                {
+                    return "CARGANDO - BATERIA: " + _porcentajeCarga + "%";
+                }
+                else
+                {
+                    return "BATERIA: " + _porcentajeCarga + "%";
+                }
+            }
+        }
+
+        public bool ModoAhorroEnergia
+        {
+            get { return _modoAhorroEnergia; }
+        }
+
+        public int SaludBateria
+        {
+            get { return _saludBateria; }
+        }
+
+        public Bateria()
+        {
+            _porcentajeCarga = 100;
+            _saludBateria = 100;
+            _conectadoCargador = false;
+            _modoAhorroEnergia = false;
+            _cargaAcumulada = 0;
+        }
+
+        public void AlternarCargador()
+        {
+            _conectadoCargador = !_conectadoCargador;
+        }
+
+        public void ConsumirEnergia()
+        {
+            int consumo = 1;
+
+            if (_modoAhorroEnergia == true)
+            {
+                consumo = consumo / 2;
+            }
+
+            _porcentajeCarga -= consumo;
+
+            if (_porcentajeCarga < 0)
+            {
+                _porcentajeCarga = 0;
+            }
+
+            VerificarModoAhorro();
+        }
+
+        public void ConsumirEnergia(int porcentaje)
+        {
+            int consumo = porcentaje;
+
+            if (_modoAhorroEnergia == true)
+            {
+                consumo = consumo / 2;
+            }
+
+            _porcentajeCarga -= consumo;
+
+            if (_porcentajeCarga < 0)
+            {
+                _porcentajeCarga = 0;
+            }
+
+            VerificarModoAhorro();
+        }
+
+        public void CicloDeCarga()
+        {
+            if (_conectadoCargador == true)
+            {
+                _porcentajeCarga += 10;
+                _cargaAcumulada += 10;
+
+                if (_porcentajeCarga > _saludBateria)
+                {
+                    _porcentajeCarga = _saludBateria;
+                }
+
+                if (_cargaAcumulada >= 100)
+                {
+                    _saludBateria--;
+
+                    if (_saludBateria < 0)
+                    {
+                        _saludBateria = 0;
+                    }
+
+                    _cargaAcumulada = 0;
+                }
+
+                VerificarModoAhorro();
+            }
+            else
+            {
+                Console.WriteLine("El cargador no está conectado");
+            }
+        }
+
+        private void VerificarModoAhorro()
+        {
+            if (_porcentajeCarga < 20)
+            {
+                _modoAhorroEnergia = true;
+            }
+
+            if (_porcentajeCarga > 50)
+            {
+                _modoAhorroEnergia = false;
+            }
+        }
+    }
+}
+
+
+
+clase program:
+
+using System;
+
+namespace ConsoleApp1
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Bateria bateria = new Bateria();
+
+            int opcion = 0;
+
+            while (opcion != 5)
+            {
+                Console.Clear();
+
+                Console.WriteLine("===== SMARTPHONE =====");
+
+                Console.WriteLine(bateria.ESTADO_TEXTO);
+
+                if (bateria.ModoAhorroEnergia == true)
+                {
+                    Console.WriteLine("Modo ahorro: ACTIVO");
+                }
+                else
+                {
+                    Console.WriteLine("Modo ahorro: INACTIVO");
+                }
+
+                Console.WriteLine("Salud batería: " + bateria.SaludBateria + "%");
+
+                Console.WriteLine();
+                Console.WriteLine("1 - Conectar/Desconectar cargador");
+                Console.WriteLine("2 - Consumir energía normal");
+                Console.WriteLine("3 - Abrir app pesada");
+                Console.WriteLine("4 - Cargar batería");
+                Console.WriteLine("5 - Salir");
+
+                Console.WriteLine();
+                Console.Write("Opción: ");
+
+                opcion = Convert.ToInt32(Console.ReadLine());
+
+                Console.Clear();
+
+                switch (opcion)
+                {
+                    case 1:
+                        bateria.AlternarCargador();
+                        break;
+
+                    case 2:
+                        bateria.ConsumirEnergia();
+                        break;
+
+                    case 3:
+                        Console.WriteLine("¿Cuánta batería consume?");
+                        int consumo = Convert.ToInt32(Console.ReadLine());
+
+                        bateria.ConsumirEnergia(consumo);
+                        break;
+
+                    case 4:
+                        bateria.CicloDeCarga();
+                        break;
+
+                    case 5:
+                        Console.WriteLine("Programa finalizado");
+                        break;
+
+                    default:
+                        Console.WriteLine("Opción inválida");
+                        break;
+                }
+
+                Console.WriteLine();
+                Console.WriteLine("Presione una tecla para continuar...");
+                Console.ReadKey();
+            }
+        }
+    }
+}

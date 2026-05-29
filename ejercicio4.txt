@@ -1,0 +1,249 @@
+clase invernadero:
+using System;
+
+namespace ConsoleApp1
+{
+    internal class Invernadero
+    {
+        private string _nombreSector;
+        private int _temperaturaActual;
+        private int _humedadSuelo;
+        private bool _sistemaRiegoActivo;
+        private bool _calefaccionActiva;
+        private string _tipoCultivo;
+
+        public string REPORTE_ESTADO
+        {
+            get
+            {
+                string alerta = "PARAMETROS OK";
+
+                if (_tipoCultivo == "TROPICAL")
+                {
+                    if (_humedadSuelo < 60)
+                    {
+                        alerta = "BAJA HUMEDAD";
+                    }
+
+                    if (_temperaturaActual < 20 || _temperaturaActual > 28)
+                    {
+                        alerta = "TEMPERATURA INCORRECTA";
+                    }
+                }
+
+                if (_tipoCultivo == "DESERTICO")
+                {
+                    if (_humedadSuelo > 20)
+                    {
+                        alerta = "MUCHA HUMEDAD";
+                    }
+
+                    if (_temperaturaActual < 25 || _temperaturaActual > 35)
+                    {
+                        alerta = "TEMPERATURA INCORRECTA";
+                    }
+                }
+
+                return "SECTOR: " + _nombreSector.ToUpper() +
+                       " - CULTIVO: " + _tipoCultivo +
+                       " - ALERTA: " + alerta;
+            }
+        }
+
+        public int TemperaturaActual
+        {
+            get { return _temperaturaActual; }
+        }
+
+        public int HumedadSuelo
+        {
+            get { return _humedadSuelo; }
+        }
+
+        public bool SistemaRiegoActivo
+        {
+            get { return _sistemaRiegoActivo; }
+        }
+
+        public bool CalefaccionActiva
+        {
+            get { return _calefaccionActiva; }
+        }
+
+        public Invernadero(string nombreSector, string tipoCultivo)
+        {
+            _nombreSector = nombreSector;
+            _tipoCultivo = tipoCultivo.ToUpper();
+
+            _temperaturaActual = 25;
+            _humedadSuelo = 50;
+
+            _sistemaRiegoActivo = false;
+            _calefaccionActiva = false;
+        }
+
+        public void SimularClima()
+        {
+            _humedadSuelo -= 5;
+            _temperaturaActual += 1;
+
+            if (_humedadSuelo < 0)
+            {
+                _humedadSuelo = 0;
+            }
+        }
+
+        public void SimularClima(int humedad, int temperatura)
+        {
+            _humedadSuelo = humedad;
+            _temperaturaActual = temperatura;
+        }
+
+        public void ControlAutomatico()
+        {
+            if (_tipoCultivo == "TROPICAL")
+            {
+                if (_humedadSuelo < 60)
+                {
+                    _sistemaRiegoActivo = true;
+                }
+                else
+                {
+                    _sistemaRiegoActivo = false;
+                }
+
+                if (_temperaturaActual < 20)
+                {
+                    _calefaccionActiva = true;
+                }
+                else
+                {
+                    _calefaccionActiva = false;
+                }
+            }
+
+            if (_tipoCultivo == "DESERTICO")
+            {
+                if (_humedadSuelo > 20)
+                {
+                    _sistemaRiegoActivo = false;
+                }
+
+                if (_temperaturaActual < 25)
+                {
+                    _calefaccionActiva = true;
+                }
+                else
+                {
+                    _calefaccionActiva = false;
+                }
+            }
+
+            if (_humedadSuelo == 100)
+            {
+                Console.WriteLine("No se puede activar el riego");
+            }
+
+            if (_temperaturaActual > 45)
+            {
+                Console.WriteLine("Temperatura demasiado alta");
+            }
+        }
+    }
+}
+
+clase program:
+
+using System;
+
+namespace ConsoleApp1
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Ingrese nombre del sector:");
+            string sector = Console.ReadLine();
+
+            Console.WriteLine("Ingrese tipo de cultivo (TROPICAL/DESERTICO):");
+            string cultivo = Console.ReadLine();
+
+            Invernadero invernadero = new Invernadero(sector, cultivo);
+
+            int opcion = 0;
+
+            while (opcion != 4)
+            {
+                Console.Clear();
+
+                Console.WriteLine("===== INVERNADERO =====");
+
+                Console.WriteLine(invernadero.REPORTE_ESTADO);
+
+                Console.WriteLine("Temperatura: " + invernadero.TemperaturaActual);
+
+                Console.WriteLine("Humedad: " + invernadero.HumedadSuelo);
+
+                if (invernadero.SistemaRiegoActivo == true)
+                {
+                    Console.WriteLine("Riego: ACTIVO");
+                }
+                else
+                {
+                    Console.WriteLine("Riego: APAGADO");
+                }
+
+                if (invernadero.CalefaccionActiva == true)
+                {
+                    Console.WriteLine("Calefacción: ACTIVA");
+                }
+                else
+                {
+                    Console.WriteLine("Calefacción: APAGADA");
+                }
+
+                Console.WriteLine();
+                Console.WriteLine("1 - Simular paso del tiempo");
+                Console.WriteLine("2 - Cambiar clima manualmente");
+                Console.WriteLine("3 - Ejecutar control automático");
+                Console.WriteLine("4 - Salir");
+
+                Console.WriteLine();
+                Console.Write("Opción: ");
+
+                opcion = Convert.ToInt32(Console.ReadLine());
+
+                Console.Clear();
+
+                switch (opcion)
+                {
+                    case 1:
+                        invernadero.SimularClima();
+                        break;
+
+                    case 2:
+                        Console.WriteLine("Nueva humedad:");
+                        int humedad = Convert.ToInt32(Console.ReadLine());
+
+                        Console.WriteLine("Nueva temperatura:");
+                        int temperatura = Convert.ToInt32(Console.ReadLine());
+
+                        invernadero.SimularClima(humedad, temperatura);
+                        break;
+
+                    case 3:
+                        invernadero.ControlAutomatico();
+                        break;
+
+                    case 4:
+                        Console.WriteLine("Programa finalizado");
+                        break;
+
+                    default:
+                        Console.WriteLine("Opción inválida");
+                        break;
+                }
+            }
+        }
+    }
+}

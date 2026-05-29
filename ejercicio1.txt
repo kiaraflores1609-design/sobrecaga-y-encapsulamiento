@@ -1,0 +1,191 @@
+clase automovil
+
+  Console.WriteLine("Ingrese la marca del automóvil:");
+            string marca = Console.ReadLine();
+
+            Console.WriteLine("¿Es automático? (true/false)");
+            bool cajaAutomatica = Convert.ToBoolean(Console.ReadLine());
+
+            Automovil auto1 = new Automovil(marca, cajaAutomatica);
+
+            int opcion = 0;
+
+            while (opcion != 7)
+            {
+                Console.Clear();
+
+                Console.WriteLine("===== TABLERO =====");
+                Console.WriteLine("IDENTIFICADOR: " + auto1.IDENTIFICADOR);
+
+                if (auto1.MotorEncendido == true)
+                {
+                    Console.WriteLine("Motor: ON");
+                }
+                else
+                {
+                    Console.WriteLine("Motor: OFF");
+                }
+
+                Console.WriteLine("Velocidad: " + auto1.VelocidadActual + " km/h");
+
+                if (auto1.ModoCrucero == true)
+                {
+                    Console.WriteLine("Modo Crucero: ACTIVO");
+                }
+                else
+                {
+                    Console.WriteLine("Modo Crucero: INACTIVO");
+                }
+
+                Console.WriteLine();
+                Console.WriteLine("1 - Encender/Apagar");
+                Console.WriteLine("2 - Acelerar (+10)");
+                Console.WriteLine("3 - Acelerar con parámetro");
+                Console.WriteLine("4 - Frenar de emergencia");
+                Console.WriteLine("5 - Frenar con parámetro");
+                Console.WriteLine("6 - Activar modo crucero");
+                Console.WriteLine("7 - Salir");
+
+                Console.WriteLine();
+                Console.Write("Opción: ");
+                opcion = Convert.ToInt32(Console.ReadLine());
+
+                Console.Clear();
+
+                switch (opcion)
+                {
+                    case 1:
+                        auto1.EncenderApagar();
+                        break;
+
+                    case 2:
+                        auto1.Acelerar();
+                        break;
+
+                    case 3:
+                        Console.WriteLine("¿Cuántos km/h desea acelerar?");
+                        int kmAcelerar = Convert.ToInt32(Console.ReadLine());
+
+                        auto1.Acelerar(kmAcelerar);
+                        break;
+
+                    case 4:
+                        auto1.Frenar();
+                        break;
+
+                    case 5:
+                        Console.WriteLine("¿Cuántos km/h desea frenar?");
+                        int kmFrenar = Convert.ToInt32(Console.ReadLine());
+
+                        auto1.Frenar(kmFrenar);
+                        break;
+
+                    case 6:
+                        auto1.ActivarModoCrucero();
+                        break;
+
+                    case 7:
+                        Console.WriteLine("Programa finalizado");
+                        break;
+
+                    default:
+                        Console.WriteLine("Opción inválida");
+                        break;
+
+
+
+clase program
+
+Console.WriteLine("Ingrese la marca del automóvil:");
+string marca = Console.ReadLine();
+
+Console.WriteLine("¿Es automático? (true/false)");
+bool cajaAutomatica = Convert.ToBoolean(Console.ReadLine());
+
+Automovil auto1 = new Automovil(marca, cajaAutomatica);
+
+int opcion = 0;
+
+while (opcion != 7)
+{
+    Console.Clear();
+
+    Console.WriteLine("===== TABLERO =====");
+    Console.WriteLine("IDENTIFICADOR: " + auto1.IDENTIFICADOR);
+
+    if (auto1.MotorEncendido == true)
+    {
+        Console.WriteLine("Motor: ON");
+    }
+    else
+    {
+        Console.WriteLine("Motor: OFF");
+    }
+
+    Console.WriteLine("Velocidad: " + auto1.VelocidadActual + " km/h");
+
+    if (auto1.ModoCrucero == true)
+    {
+        Console.WriteLine("Modo Crucero: ACTIVO");
+    }
+    else
+    {
+        Console.WriteLine("Modo Crucero: INACTIVO");
+    }
+
+    Console.WriteLine();
+    Console.WriteLine("1 - Encender/Apagar");
+    Console.WriteLine("2 - Acelerar (+10)");
+    Console.WriteLine("3 - Acelerar con parámetro");
+    Console.WriteLine("4 - Frenar de emergencia");
+    Console.WriteLine("5 - Frenar con parámetro");
+    Console.WriteLine("6 - Activar modo crucero");
+    Console.WriteLine("7 - Salir");
+
+    Console.WriteLine();
+    Console.Write("Opción: ");
+    opcion = Convert.ToInt32(Console.ReadLine());
+
+    Console.Clear();
+
+    switch (opcion)
+    {
+        case 1:
+            auto1.EncenderApagar();
+            break;
+
+        case 2:
+            auto1.Acelerar();
+            break;
+
+        case 3:
+            Console.WriteLine("¿Cuántos km/h desea acelerar?");
+            int kmAcelerar = Convert.ToInt32(Console.ReadLine());
+
+            auto1.Acelerar(kmAcelerar);
+            break;
+
+        case 4:
+            auto1.Frenar();
+            break;
+
+        case 5:
+            Console.WriteLine("¿Cuántos km/h desea frenar?");
+            int kmFrenar = Convert.ToInt32(Console.ReadLine());
+
+            auto1.Frenar(kmFrenar);
+            break;
+
+        case 6:
+            auto1.ActivarModoCrucero();
+            break;
+
+        case 7:
+            Console.WriteLine("Programa finalizado");
+            break;
+
+        default:
+            Console.WriteLine("Opción inválida");
+            break;
+    }
+}

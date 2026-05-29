@@ -1,0 +1,199 @@
+clase microondas: 
+
+ internal class Microondas
+    {
+        private int _potencia;
+        private int _tiempoSegundos;
+        private bool _puertaAbierta;
+        private bool _enFuncionamiento;
+
+        public string PANTALLA_TIEMPO
+        {
+            get
+            {
+                int minutos = _tiempoSegundos / 60;
+                int segundos = _tiempoSegundos % 60;
+
+                return minutos.ToString("00") + ":" + segundos.ToString("00");
+            }
+        }
+
+        public int Potencia
+        {
+            get { return _potencia; }
+        }
+
+        public bool PuertaAbierta
+        {
+            get { return _puertaAbierta; }
+        }
+
+        public bool EnFuncionamiento
+        {
+            get { return _enFuncionamiento; }
+        }
+
+        public Microondas(int potencia)
+        {
+            _potencia = potencia;
+            _tiempoSegundos = 0;
+            _puertaAbierta = false;
+            _enFuncionamiento = false;
+        }
+
+        public void AgregarTiempo()
+        {
+            _tiempoSegundos += 30;
+
+            if (_tiempoSegundos > 3600)
+            {
+                _tiempoSegundos = 3600;
+            }
+        }
+
+        public void AgregarTiempo(int segundos)
+        {
+            _tiempoSegundos += segundos;
+
+            if (_tiempoSegundos > 3600)
+            {
+                _tiempoSegundos = 3600;
+            }
+        }
+
+        public void Iniciar()
+        {
+            if (_puertaAbierta == true)
+            {
+                Console.WriteLine("La puerta está abierta");
+                return;
+            }
+
+            if (_tiempoSegundos == 0)
+            {
+                Console.WriteLine("No hay tiempo configurado");
+                return;
+            }
+
+            _enFuncionamiento = true;
+        }
+
+        public void Detener()
+        {
+            if (_enFuncionamiento == true)
+            {
+                _enFuncionamiento = false;
+            }
+            else
+            {
+                _tiempoSegundos = 0;
+            }
+        }
+
+        public void AbrirCerrarPuerta()
+        {
+            _puertaAbierta = !_puertaAbierta;
+
+            if (_puertaAbierta == true)
+            {
+                _enFuncionamiento = false;
+            }
+        }
+
+clase program:
+
+using System;
+
+namespace ConsoleApp1
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Ingrese potencia (1 al 10):");
+            int potencia = Convert.ToInt32(Console.ReadLine());
+
+            Microondas micro = new Microondas(potencia);
+
+            int opcion = 0;
+
+            while (opcion != 6)
+            {
+                Console.Clear();
+
+                Console.WriteLine("===== MICROONDAS =====");
+
+                Console.WriteLine("Potencia: " + micro.Potencia);
+
+                Console.WriteLine("Tiempo: " + micro.PANTALLA_TIEMPO);
+
+                if (micro.PuertaAbierta == true)
+                {
+                    Console.WriteLine("Puerta: ABIERTA");
+                }
+                else
+                {
+                    Console.WriteLine("Puerta: CERRADA");
+                }
+
+                if (micro.EnFuncionamiento == true)
+                {
+                    Console.WriteLine("Estado: FUNCIONANDO");
+                }
+                else
+                {
+                    Console.WriteLine("Estado: DETENIDO");
+                }
+
+                Console.WriteLine();
+                Console.WriteLine("1 - Agregar 30 segundos");
+                Console.WriteLine("2 - Agregar tiempo");
+                Console.WriteLine("3 - Iniciar");
+                Console.WriteLine("4 - Detener");
+                Console.WriteLine("5 - Abrir/Cerrar puerta");
+                Console.WriteLine("6 - Salir");
+
+                Console.WriteLine();
+                Console.Write("Opción: ");
+
+                opcion = Convert.ToInt32(Console.ReadLine());
+
+                Console.Clear();
+
+                switch (opcion)
+                {
+                    case 1:
+                        micro.AgregarTiempo();
+                        break;
+
+                    case 2:
+                        Console.WriteLine("Ingrese segundos:");
+                        int segundos = Convert.ToInt32(Console.ReadLine());
+
+                        micro.AgregarTiempo(segundos);
+                        break;
+
+                    case 3:
+                        micro.Iniciar();
+                        break;
+
+                    case 4:
+                        micro.Detener();
+                        break;
+
+                    case 5:
+                        micro.AbrirCerrarPuerta();
+                        break;
+
+                    case 6:
+                        Console.WriteLine("Programa finalizado");
+                        break;
+
+                    default:
+                        Console.WriteLine("Opción inválida");
+                        break;
+                }
+            }
+        }
+    }
+}
